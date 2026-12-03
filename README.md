@@ -18,6 +18,14 @@
 | **查询和编辑数据库** | 支持 MySQL、MariaDB、PostgreSQL 和 SQLite。浏览库表与结构，按数据库方言补全 SQL，筛选和排序数据，直接在格内打开长文本或 JSON。 |
 | **操作 Windows 远程桌面** | 支持键鼠输入和常用 Windows 组合键，Mac 与 Windows 之间可双向复制粘贴纯文本和文件。全屏桌面在独立窗口打开，主窗口仍可操作。 |
 
+## 向量数据库工作台（Milvus / Qdrant / Weaviate / pgvector / Elasticsearch）
+
+- **Milvus**：RESTful API v2，兼容自建部署与 Zilliz Cloud，支持数据库切换、集合浏览、过滤查询、向量检索、建表与写入/删除。
+- **Qdrant**：REST API，支持单向量与多命名向量、游标分页、JSON Filter 与点位增删改查。
+- **Weaviate**：REST + GraphQL API，兼容 1.24+ `vectorConfig`、租户（Tenant）与多命名向量检索。
+- **pgvector**：原生 Swift PostgreSQL v3 线协议（支持 STARTTLS 与 SCRAM-SHA-256 / MD5 / Cleartext / Trust），自动发现含 `vector` / `halfvec` / `sparsevec` 列的数据表与 HNSW / IVFFlat 索引。
+- **Elasticsearch**：8+/9+ REST 与原生 `knn` 检索、NDJSON `_bulk` 写入，支持 Basic 与 ApiKey 认证。
+
 ## 0.5.x 预览：Redis、MQTT 与 Kafka
 
 - **Redis**：以 TCP 或 TLS 连接独立实例（支持 ACL），连上后再选库。查看各库键数、服务器版本、内存和连接统计，浏览或编辑键和值，也可在当前库运行单条数据命令。
@@ -31,6 +39,15 @@
 - **看完整的数据库值**：拖动表头调整各列宽度，横向滚动查看更多列。双击单元格后在格内滚动长文本；`Enter` 保存、`Shift+Enter` 换行、`Esc` 取消。只有能安全定位和核对原行时才会写回数据库；SQLite 文件以只读模式打开。
 - **在 Mac 和 Windows 之间移动内容**：在远程会话中使用剪贴板操作或工具栏菜单传递文字和文件。Windows 端需允许剪贴板重定向。
 - **迁移已有连接**：通过「配置导入与迁移」预览并导入 OpenSSH 配置或 Navicat NCX。导入不会连接服务器，也不会覆盖现有连接。选择保存的密码在本机加密，复制密码需要主动操作。
+
+## 下载与安装（macOS Apple Silicon）
+
+- 前往 [GitHub Releases](https://github.com/ya22334455/fast-shell-ppxl/releases/latest) 下载最新的 `FastShell-*-macos-arm64.dmg`（或 `.zip`）。
+- 双击 `.dmg` 并将 `FastShell.app` 拖入「应用程序（Applications）」。
+- 由于开源自动构建产物使用 Ad-hoc 签名（未经 Apple 付费公证），首次打开若提示“无法验证开发者”或“已损坏”，在终端运行一次即可正常打开：
+  ```bash
+  xattr -cr /Applications/FastShell.app
+  ```
 
 ## 快速开始
 
