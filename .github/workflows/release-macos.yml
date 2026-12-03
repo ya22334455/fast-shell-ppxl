@@ -24,11 +24,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Select Xcode 26.x
+      - name: Check Xcode and toolchain
         run: |
-          if [[ -d /Applications/Xcode_26.2.app ]]; then
-            sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
-          fi
+          ls -d /Applications/Xcode*.app
           xcodebuild -version
           swift --version
           uname -a
