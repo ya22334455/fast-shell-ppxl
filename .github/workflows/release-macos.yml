@@ -83,7 +83,10 @@ jobs:
         env:
           FASTSHELL_EXPERIMENTAL_SSH: '1'
           FASTSHELL_JDK_HOME: ${{ env.JAVA_HOME }}
+          FASTSHELL_SKIP_PLUGIN_VALIDATION: '1'
         run: |
+          defaults write com.apple.dt.Xcode IDESkipPackagePluginFingerprintValidatation -bool YES
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           bash scripts/build-macos.sh Release
 
       - name: Package .dmg, .zip, and SHA256SUMS
